@@ -284,12 +284,12 @@ public class PokeNotifierClient implements ClientModInitializer {
                 }
 
                 if (ConfigManager.getClientConfig().alert_chat_enabled) {
-                    MutableText prefix = Text.literal("-- ").formatted(Formatting.GREEN)
+                    MutableText prefix = Text.literal("-- ").formatted(Formatting.GOLD)
                             .append(Text.literal("Evento Pik-a-Mon").formatted(Formatting.GOLD))
-                            .append(Text.literal("-- ").formatted(Formatting.GREEN));
+                            .append(Text.literal(" -- ").formatted(Formatting.GOLD));
 
                     MutableText chatMessage = prefix
-                            .append(Text.literal("\Un ").formatted(Formatting.YELLOW));
+                            .append(Text.literal("\nUn ").formatted(Formatting.WHITE));
 
                     if ("HUNT".equals(payload.rarityCategoryName())) {
                         chatMessage.append(Text.literal(payload.name()).formatted(Formatting.GREEN))
@@ -311,7 +311,7 @@ public class PokeNotifierClient implements ClientModInitializer {
                     }
                     chatMessage.append(Text.literal("]"));
 
-                    chatMessage.append(Text.literal(" (" + payload.level() + ") ha aparecido en ").formatted(Formatting.YELLOW));
+                    chatMessage.append(Text.literal(" (" + payload.level() + ") ha aparecido en \n").formatted(Formatting.YELLOW));
                     
                     // Create waypoints only for NEW Pokémon or HUNT category (custom list)
                     String pokemonName = payload.name();
@@ -335,9 +335,9 @@ public class PokeNotifierClient implements ClientModInitializer {
                         }
                     }
                     
-                    chatMessage.append(Text.literal(" (").formatted(Formatting.YELLOW));
-                    chatMessage.append(Text.literal(String.format("%.1f", payload.distance()) + " bloques de distancia").formatted(Formatting.GREEN));
-                    chatMessage.append(Text.literal("). Suerte a todos").formatted(Formatting.YELLOW));
+                    chatMessage.append(Text.literal(" (").formatted(Formatting.WHITE));
+                    chatMessage.append(Text.literal(String.format("%.1f", payload.distance()) + " bloques de distancia").formatted(Formatting.WHITE));
+                    chatMessage.append(Text.literal("). \nSuerte, que lo atrape el mejor!").formatted(Formatting.WHITE));
 
                     if (client.player != null) {
                         client.player.sendMessage(chatMessage, false);
