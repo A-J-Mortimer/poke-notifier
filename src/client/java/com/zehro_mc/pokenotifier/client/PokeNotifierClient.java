@@ -284,12 +284,12 @@ public class PokeNotifierClient implements ClientModInitializer {
                 }
 
                 if (ConfigManager.getClientConfig().alert_chat_enabled) {
-                    MutableText prefix = Text.literal("[").formatted(Formatting.GREEN)
+                    MutableText prefix = Text.literal("-- ").formatted(Formatting.GREEN)
                             .append(Text.literal("Evento Pik-a-Mon").formatted(Formatting.GOLD))
-                            .append(Text.literal("] ").formatted(Formatting.GREEN));
+                            .append(Text.literal("-- ").formatted(Formatting.GREEN));
 
                     MutableText chatMessage = prefix
-                            .append(Text.literal("Un ").formatted(Formatting.YELLOW));
+                            .append(Text.literal("\Un ").formatted(Formatting.YELLOW));
 
                     if ("HUNT".equals(payload.rarityCategoryName())) {
                         chatMessage.append(Text.literal(payload.name()).formatted(Formatting.GREEN))
